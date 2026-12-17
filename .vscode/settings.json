@@ -1,0 +1,16 @@
+{
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": false,
+  "files.associations": {
+    "*.luau": "lua"
+  },
+  "search.exclude": {
+    "out/**": true,
+    "archive/**": true,
+    "**/dist/**": true
+  },
+  "files.exclude": {
+    "out/**": true,
+    "**/_deps/**": true
+  }
+}

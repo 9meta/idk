@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build g++ libssl-dev
+      - name: Configure
+        run: cmake --preset linux-core -DVNC_WERROR=ON -DVNC_SANITIZE=ON
+      - name: Build
+        run: cmake --build --preset linux-core
+      - name: Test
+        run: ctest --preset linux-core
+      - name: Bundle Luau
+        run: python3 modules/duels/tools/build.py --check
+
+  windows:
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle Luau
+        run: python modules/duels/tools/build.py --check
+      - name: Configure
+        run: cmake --preset windows-x64 -DVNC_WERROR=ON
+      - name: Build
+        run: cmake --build --preset windows-x64 --config Release
+      - name: Test
+        run: ctest --preset windows-x64 -C Release

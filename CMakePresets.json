@@ -1,0 +1,116 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "linux-core",
+      "displayName": "Linux · core + tests (no GUI)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/linux-core",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "VNC_BUILD_TESTS": "ON",
+        "VNC_BUILD_APPS": "ON",
+        "VNC_BUILD_GUI": "OFF",
+        "VNC_STRICT_WARNINGS": "ON",
+        "VNC_WERROR": "ON"
+      }
+    },
+    {
+      "name": "linux-release",
+      "inherits": "linux-core",
+      "displayName": "Linux · Release",
+      "binaryDir": "${sourceDir}/out/build/linux-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "windows-x64",
+      "displayName": "Windows x64 · everything",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/out/build/windows-x64",
+      "cacheVariables": {
+        "VNC_BUILD_TESTS": "ON",
+        "VNC_BUILD_APPS": "ON",
+        "VNC_BUILD_GUI": "ON"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-ninja",
+      "displayName": "Windows x64 · Ninja + IntelliSense",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/windows-ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "VNC_BUILD_TESTS": "ON",
+        "VNC_BUILD_APPS": "ON",
+        "VNC_BUILD_GUI": "ON"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-driver",
+      "inherits": "windows-x64",
+      "displayName": "Windows x64 · + driver (WDK)",
+      "binaryDir": "${sourceDir}/out/build/windows-driver",
+      "cacheVariables": {
+        "VNC_BUILD_DRIVER": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-core",
+      "configurePreset": "linux-core"
+    },
+    {
+      "name": "linux-release",
+      "configurePreset": "linux-release"
+    },
+    {
+      "name": "windows-ninja",
+      "configurePreset": "windows-ninja"
+    },
+    {
+      "name": "windows-x64",
+      "configurePreset": "windows-x64"
+    },
+    {
+      "name": "windows-driver",
+      "configurePreset": "windows-driver"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "linux-core",
+      "configurePreset": "linux-core",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-release",
+      "configurePreset": "linux-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

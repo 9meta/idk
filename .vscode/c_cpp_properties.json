@@ -1,0 +1,70 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "Win32-UserMode-x64",
+      "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+      "includePath": [
+        "${workspaceFolder}/libs/vnc-core/include",
+        "${workspaceFolder}/libs/vnc-game/include",
+        "${workspaceFolder}/libs/vnc-live/include",
+        "${workspaceFolder}/libs/vnc-proto/include",
+        "${workspaceFolder}/apps/launcher",
+        "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um",
+        "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared",
+        "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt",
+        "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include",
+        "${workspaceFolder}/out/build/windows-x64/_deps/imgui-src",
+        "${workspaceFolder}/out/build/windows-x64/_deps/imgui-src/backends"
+      ],
+      "defines": [
+        "UNICODE",
+        "_UNICODE",
+        "WIN32_LEAN_AND_MEAN",
+        "NOMINMAX",
+        "VNC_HAVE_LIVE=1"
+      ],
+      "windowsSdkVersion": "10.0.26100.0",
+      "cStandard": "c17",
+      "cppStandard": "c++20",
+      "intelliSenseMode": "windows-msvc-x64",
+      "compileCommands": "${workspaceFolder}/out/build/windows-ninja/compile_commands.json"
+    },
+    {
+      "name": "Win32-Kernel-x64",
+      "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+      "includePath": [
+        "${workspaceFolder}/driver",
+        "${workspaceFolder}/libs/vnc-proto/include",
+        "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/km",
+        "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared",
+        "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt",
+        "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include"
+      ],
+      "defines": [
+        "_AMD64_",
+        "AMD64",
+        "POOL_NX_OPTIN=1",
+        "DBG=1"
+      ],
+      "windowsSdkVersion": "10.0.26100.0",
+      "cStandard": "c17",
+      "cppStandard": "c++20",
+      "intelliSenseMode": "windows-msvc-x64"
+    },
+    {
+      "name": "Linux-Core",
+      "compilerPath": "/usr/bin/c++",
+      "includePath": [
+        "${workspaceFolder}/libs/vnc-core/include",
+        "${workspaceFolder}/libs/vnc-game/include",
+        "${workspaceFolder}/libs/vnc-proto/include"
+      ],
+      "defines": [],
+      "cStandard": "c17",
+      "cppStandard": "c++20",
+      "intelliSenseMode": "linux-gcc-x64",
+      "compileCommands": "${workspaceFolder}/out/build/linux-core/compile_commands.json"
+    }
+  ]
+}
